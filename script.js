@@ -13,7 +13,7 @@ const $ = (id) => document.getElementById(id);
 const clients = [
   { name: "Jean ROBERT", address: "26 sous les cocotiers, 97490 La Réunion" },
   { name: "Sophie MARTIN", address: "12 rue des manguiers, 26000 Valence" },
-  { name: "Karim BENALI", address: "8 avenue du port, 13002 Marseille" },
+  { name: "John DOE", address: "8 avenue du port, 13002 Marseille" },
   { name: "Emma LEBLANC", address: "5 rue des alizés, 75012 Paris" }
 ];
 
@@ -240,38 +240,40 @@ function showRecap() {
    SHIP ANIMATION (CAMION FIX PROPRE)
 ====================== */
 
-function ship() {
-
-  if ($("shipBtn").disabled) {
-    alert("Compléter la commande");
-    return;
-  }
+function ship(){
 
   show("delivery");
 
   const bar = $("deliveryProgress");
   const truck = $("truck");
+  const percent = $("deliveryPercent");
 
   let progress = 0;
 
+  // reset propre
   bar.style.width = "0%";
   truck.style.left = "0%";
+  percent.textContent = "0%";
 
   const timer = setInterval(() => {
 
-    progress += 3;
+    progress += 2;
 
-    if (progress > 100) progress = 100;
+    if(progress > 100) progress = 100;
 
-    bar.style.width = progress + "%";
-    truck.style.left = progress + "%";
+    bar.style.width = `${progress}%`;
+    truck.style.left = `${progress}%`;
+    percent.textContent = `${progress}%`;
 
-    if (progress >= 100) {
+    if(progress === 100){
       clearInterval(timer);
-      setTimeout(() => show("success"), 400);
+
+      setTimeout(() => {
+        show("success");
+      }, 400);
     }
 
-  }, 100);
+  }, 40);
 }
 /* ======================
    RESET DELIVERY (ANTI BUG MOBILE)
